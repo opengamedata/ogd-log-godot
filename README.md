@@ -37,6 +37,7 @@ OGDLog.log_event(OGDEvents.PlayerAction.POINT_AND_CLICK_SELECT_OBJECT, "select_c
 
 `log_event` takes the event's code from the OGD event standard first. `OGDEvents` has every code in the standard, with
 one enum per category. It's generated from the standard in ogd-standards, so don't edit `ogd_events.gd` by hand.
+A workflow checks ogd-standards every day and opens a pull request when the codes change.
 Game-specific events can use a code from the `X900`-`X999` range of any block, or from the `9000` block other than
 `9999`. Events logged with `log` are sent with an `event_id` of `9999`, the standard's code for an event without one.
 Event data is a Dictionary, and is sent as JSON.
@@ -84,6 +85,10 @@ OGDLog.set_endpoint("https://t-main-t---ogd-api-logger-test-3rlcoyes6a-uc.a.run.
 
 Use the endpoint's final URL. The logger doesn't follow redirects, and in web exports, where the browser follows them
 instead, a redirect can turn the upload into a GET without its data.
+
+To check how your events are read without storing them, call `OGDLog.set_echo(true)`. Events then go to `echo.php`
+next to the endpoint, which answers with each event as `log.php` would read it, and the answer is printed when debug is
+on. `echo.php` is only on the testing endpoint for now.
 
 ## Platform Notes
 
